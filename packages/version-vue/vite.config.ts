@@ -13,6 +13,7 @@ export default defineConfig({
     rollupOptions: {
       external: ['vue', '@cxkit/version-core'],
       output: {
+        assetFileNames: 'style.[ext]',
         globals: {
           vue: 'Vue'
         }

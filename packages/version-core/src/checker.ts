@@ -19,7 +19,10 @@ import {
   removePendingVersion,
   getReloadGuard,
   setReloadGuard,
-  removeReloadGuard
+  removeReloadGuard,
+  getConfirmedVersion,
+  setConfirmedVersion,
+  removeConfirmedVersion
 } from './storage'
 
 // ─── Defaults ───────────────────────────────────────────────────
@@ -102,6 +105,13 @@ export function createVersionChecker(options: CheckerOptions = {}): VersionCheck
       return
     }
 
+    // If the confirmed version matches current buildId, the refresh succeeded — clear the marker
+    const confirmedVersion = getConfirmedVersion(opts.storagePrefix)
+    if (confirmedVersion && confirmedVersion === env.buildId) {
+      removeConfirmedVersion(opts.storagePrefix)
+      debugLog('Confirmed version matches current buildId, refresh was successful', { confirmedVersion })
+    }
+
     const oldVersion = getPersistedVersion(opts.storagePrefix)
     if (oldVersion === env.buildId) return
 
@@ -166,6 +176,19 @@ export function createVersionChecker(options: CheckerOptions = {}): VersionCheck
       if (!latestManifest.buildId || latestManifest.buildId === env.buildId) {
         clearPendingState()
         debugLog('Remote version matches current, no update needed', latestManifest)
+        return
+      }
+
+      // ── Anti-loop guard ─────────────────────────────────
+      // If the user already confirmed this exact buildId (clicked "立即更新"),
+      // but the browser served cached JS so __APP_BUILD_ID__ is still old,
+      // do NOT show the popup again — the user has already acted on it.
+      const confirmedVersion = getConfirmedVersion(opts.storagePrefix)
+      if (confirmedVersion === latestManifest.buildId) {
+        debugLog('This buildId was already confirmed by user, suppressing popup to avoid loop', {
+          confirmedVersion,
+          currentBuildId: env.buildId
+        })
         return
       }
 
@@ -283,6 +306,10 @@ export function createVersionChecker(options: CheckerOptions = {}): VersionCheck
       }
 
       emitter.emit('update-confirmed', manifest)
+
+      // Persist confirmed buildId BEFORE refreshing so the checker
+      // won't re-show the popup if the browser serves cached JS after reload
+      setConfirmedVersion(opts.storagePrefix, state.latestBuildId)
 
       const context = buildRefreshContext(
         state.latestBuildId,

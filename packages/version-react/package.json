@@ -1,6 +1,6 @@
 {
   "name": "@cxkit/version-react",
-  "version": "0.0.3",
+  "version": "0.0.6",
   "description": "React adapter for @cxkit/version-core — version update notification hooks and components.",
   "type": "module",
   "license": "MIT",

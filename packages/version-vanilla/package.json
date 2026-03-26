@@ -1,6 +1,6 @@
 {
   "name": "@cxkit/version-vanilla",
-  "version": "0.0.3",
+  "version": "0.0.6",
   "description": "Vanilla JS adapter for @cxkit/version-core with built-in DOM UI.",
   "type": "module",
   "license": "MIT",

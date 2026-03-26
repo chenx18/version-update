@@ -1,4 +1,4 @@
-import { ref, readonly, toRefs, onUnmounted, type Ref, type DeepReadonly } from 'vue'
+import { ref, readonly, computed, onUnmounted } from 'vue'
 import {
   createVersionChecker,
   type CheckerOptions,
@@ -136,11 +136,28 @@ export function requestVersionUpdate(): void {
 
 export function useVersionUpdate() {
   return {
-    // State
-    ...toRefs(readonly(sharedState) as DeepReadonly<Ref<CheckerState>>),
+    // State (as individual computed refs)
+    initialized: computed(() => sharedState.value.initialized),
+    checking: computed(() => sharedState.value.checking),
+    hasPendingUpdate: computed(() => sharedState.value.hasPendingUpdate),
+    latestBuildId: computed(() => sharedState.value.latestBuildId),
+    latestVersion: computed(() => sharedState.value.latestVersion),
+    latestBuildTime: computed(() => sharedState.value.latestBuildTime),
+    remindAt: computed(() => sharedState.value.remindAt),
     indicatorVisible: readonly(indicatorVisible),
-    // Texts
-    ...toRefs(readonly(sharedTexts) as DeepReadonly<Ref<Required<VersionUpdateTexts>>>),
+    // Texts (as individual computed refs)
+    title: computed(() => sharedTexts.value.title),
+    message: computed(() => sharedTexts.value.message),
+    confirmText: computed(() => sharedTexts.value.confirmText),
+    cancelText: computed(() => sharedTexts.value.cancelText),
+    indicatorText: computed(() => sharedTexts.value.indicatorText),
+    indicatorTitle: computed(() => sharedTexts.value.indicatorTitle),
+    cardTitle: computed(() => sharedTexts.value.cardTitle),
+    cardMessage: computed(() => sharedTexts.value.cardMessage),
+    buildTimeLabel: computed(() => sharedTexts.value.buildTimeLabel),
+    deferOptionText: computed(() => sharedTexts.value.deferOptionText),
+    // Options
+    anchor: computed(() => sharedOptions.anchor ?? 'header'),
     // Actions
     confirmVersionUpdate,
     deferVersionUpdate,

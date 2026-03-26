@@ -66,3 +66,15 @@ export function setReloadGuard(prefix: string | undefined, buildId: string): voi
 export function removeReloadGuard(prefix: string | undefined): void {
   sessionStorage.removeItem(getStorageKey(prefix, 'reload_guard'))
 }
+
+export function getConfirmedVersion(prefix: string | undefined): string | null {
+  return localStorage.getItem(getStorageKey(prefix, 'confirmed_version'))
+}
+
+export function setConfirmedVersion(prefix: string | undefined, buildId: string): void {
+  localStorage.setItem(getStorageKey(prefix, 'confirmed_version'), buildId)
+}
+
+export function removeConfirmedVersion(prefix: string | undefined): void {
+  localStorage.removeItem(getStorageKey(prefix, 'confirmed_version'))
+}

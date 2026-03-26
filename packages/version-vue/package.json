@@ -1,6 +1,6 @@
 {
   "name": "@cxkit/version-vue",
-  "version": "0.0.3",
+  "version": "0.0.6",
   "description": "Vue 3 adapter for @cxkit/version-core — version update notification with built-in UI components.",
   "type": "module",
   "license": "MIT",
