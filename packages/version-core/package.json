@@ -1,0 +1,37 @@
+{
+  "name": "@cxkit/version-core",
+  "version": "0.0.3",
+  "description": "Framework-agnostic runtime core for frontend version update detection and notification.",
+  "type": "module",
+  "license": "MIT",
+  "author": "chenx18_cn",
+  "keywords": [
+    "version-update",
+    "version-check",
+    "update-notifier",
+    "cache-busting",
+    "frontend"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

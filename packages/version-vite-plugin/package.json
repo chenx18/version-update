@@ -1,0 +1,41 @@
+{
+  "name": "@cxkit/version-vite-plugin",
+  "version": "0.0.3",
+  "description": "Vite plugin for generating version manifest and injecting build metadata.",
+  "type": "module",
+  "license": "MIT",
+  "author": "chenx18_cn",
+  "keywords": [
+    "vite",
+    "vite-plugin",
+    "version-manifest",
+    "version-json",
+    "build-id",
+    "cache-busting"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "peerDependencies": {
+    "vite": "^5.0.0 || ^6.0.0"
+  }
+}

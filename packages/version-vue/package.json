@@ -1,0 +1,50 @@
+{
+  "name": "@cxkit/version-vue",
+  "version": "0.0.3",
+  "description": "Vue 3 adapter for @cxkit/version-core — version update notification with built-in UI components.",
+  "type": "module",
+  "license": "MIT",
+  "author": "chenx18_cn",
+  "keywords": [
+    "vue3",
+    "version-update",
+    "version-check",
+    "update-notifier",
+    "micro-frontend",
+    "wujie"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./style.css": "./dist/style.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build --watch"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@cxkit/version-core": "workspace:*"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.5",
+    "sass": "^1.83.4",
+    "vite": "^6.0.0",
+    "vue": "^3.5.13"
+  }
+}
